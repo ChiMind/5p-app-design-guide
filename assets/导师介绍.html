@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>部分师资简介</title>
+
+<style>
+  :root {
+    --accent: #E03778;          /* 主题色：标签底色 + 姓名颜色 */
+    --text: #000000;
+    --page-bg: #FEFEFE;
+    --font: 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC',
+            'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    --font-body: 'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB',
+            'Microsoft YaHei', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f2f2f2;
+    font-family: var(--font-body);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    position: relative;
+    max-width: 375px;
+    margin: 0 auto;
+    background: var(--page-bg);
+    overflow: hidden;
+    padding-bottom: 32px;
+  }
+
+  /* ---------------- 单个导师卡片 ---------------- */
+  .mentor {
+    position: relative;
+    padding: 35px 20px 0;
+    isolation: isolate;
+  }
+  .mentor + .mentor { margin-top: 33px; }
+
+  /* 视觉区：椭圆背景 + 人像 */
+  .mentor__visual {
+    position: absolute;
+    top: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .mentor__blob {
+    position: absolute;
+    border-radius: 50%;
+    background:var(--blob-tint) content-box, var(--ring) border-box;
+    padding:var(--edge);
+  }
+
+  .mentor__photo {
+    position: absolute;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'%3E%3Ccircle cx='100' cy='95' r='48' fill='%23856594'/%3E%3Cpath d='M20 300c0-75 36-120 80-120s80 45 80 120z' fill='%23856594'/%3E%3C/svg%3E") center 20% / 62% auto no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  }
+  .mentor__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* 文字区 */
+  .mentor__head { position: relative; }
+
+  .mentor__title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mentor__tag {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    padding: 0 6px 0 9px;
+    min-width: 80px;
+    background: var(--accent);
+    border-radius: 10px 10px 10px 0;
+    color: #fff;
+    font-family: var(--font);
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    white-space: nowrap;
+  }
+  .mentor__name {
+    font-family: var(--font);
+    font-weight: 900;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+  }
+  .mentor__intro {
+    margin-top: 18px;
+    font-size: 10px;
+    line-height: 13px;
+    letter-spacing: 0.08em;
+  }
+
+  .mentor__block { margin-top: 16px; }
+  .mentor__block-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.08em;
+  }
+  .mentor__list {
+    list-style: none;
+    font-size: 10px;
+    line-height: 12.5px;
+    letter-spacing: 0.06em;
+    text-align: justify;
+  }
+  .mentor__list li + li { margin-top: 7px; }
+
+  .mentor__exp {
+    position: relative;
+    margin-top: 18px;
+  }
+  .mentor__exp p {
+    font-size: 10px;
+    line-height: 12.5px;
+    letter-spacing: 0.06em;
+    text-align: justify;
+  }
+  .mentor__exp p + p { margin-top: 10px; }
+
+
+  .mentor__block-title{margin-bottom:5px}
+  .mentor__list{text-align:left}
+  .mentor__visual{width:100%;left:0}
+  .mentor--photo-right .mentor__blob{
+    left:101px;top:10px;width:452px;height:345px;transform:rotate(18deg);
+    --edge:18px;
+    --blob-tint:linear-gradient(162deg,#ffcab5 6%,#eecdfa 60%);
+    --ring:linear-gradient(150deg,#fcebf6 8%,#f4f8d3 88%);
+  }
+  .mentor--photo-right::before{
+    content:"";position:absolute;z-index:-2;left:0;top:135px;width:680px;height:550px;border-radius:50%;
+    background:linear-gradient(135deg,#f3fce9,rgba(246,253,240,0) 68%);
+    pointer-events:none;
+  }
+  .mentor--photo-left .mentor__blob{
+    left:-96px;top:-8px;width:358px;height:251px;transform:rotate(11deg);
+    --edge:16px;
+    --blob-tint:linear-gradient(169deg,#f5d2fa 7%,#ffe7b7 60%);
+    --ring:linear-gradient(135deg,#faf4da 10%,#fceff9 78%);
+  }
+  .mentor--photo-right .mentor__head{max-width:195px;min-height:247px}
+  .mentor--photo-left .mentor__head{margin-left:139px;min-height:191px}
+  .mentor--photo-right .mentor__photo{left:217px;top:19px;width:164px;height:287px}
+  .mentor--photo-left .mentor__photo{left:-5px;top:10px;width:157px;height:211px}
+  .mentor__photo:not(.loaded){opacity:.27}
+  .mentor__photo.loaded{background:none}
+  .mentor__photo img{object-fit:contain;object-position:center top}
+  .mentor__head,.mentor__exp{overflow-wrap:anywhere}
+  .mentor__title{flex-wrap:wrap}
+  @font-face{font-family:SHS;src:url("字体/SourceHanSansCN-VF.otf");font-weight:250 900}
+  :root{--font:SHS,sans-serif;--font-body:SHS,sans-serif}
+</style></head><body>
+<main class="page"></main><script src="course.js"></script>
+<script>
+const data=window.DATA, teacher=data.teacher||{};
+const mentors=data.mentors?.length?data.mentors:[{name:teacher.cn,img:teacher.img,intro:teacher.title,certs:teacher.bullets,certTitle:'导师简介'}];
+const page=document.querySelector('main');
+function add(parent,type,cls,value){
+ const node=document.createElement(type);
+ if(cls)node.className='mentor__'+cls;
+ if(value)node.textContent=value;
+ parent.appendChild(node);
+ return node;
+}
+async function draw(m,i){
+ const side=['left','right'].includes(m.side)?m.side:(i%2?'left':'right');
+ const section=add(page,'section');
+ section.className='mentor mentor--photo-'+side;
+ const art=add(section,'div','visual');
+ add(art,'div','blob');
+ const photo=add(art,'div','photo');
+ const head=add(section,'div','head'),title=add(head,'div','title');
+ add(title,'span','tag',m.tag||'授课导师');
+ add(title,'h2','name',m.name);
+ if(m.intro)add(head,'p','intro',m.intro);
+ if(m.certs?.length){
+  const block=add(head,'div','block');
+  add(block,'h3','block-title',(m.certTitle||'专业认证')+'：');
+  const list=add(block,'ul','list');
+  for(const line of m.certs)add(list,'li','',line);
+ }
+ if(m.experience?.length){
+  const exp=add(section,'div','exp');
+  add(exp,'h3','block-title',(m.expTitle||'团体教学经验')+'：');
+  for(const line of m.experience)add(exp,'p','',line);
+ }
+ if(m.img){
+  const img=add(photo,'img');img.alt=m.name;img.src=m.img;
+  await img.decode();photo.classList.add('loaded');
+ }
+}
+Promise.all(mentors.map(draw)).then(async()=>{
+ await document.fonts.load('900 16px SHS');await document.fonts.ready;
+ requestAnimationFrame(()=>document.title='H='+Math.ceil(page.getBoundingClientRect().height));
+}).catch(e=>{document.title='error:'+e.message});
+</script></body></html>
+

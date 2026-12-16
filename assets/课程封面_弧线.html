@@ -1,0 +1,140 @@
+<!doctype html>
+<html><head><script src="course.js"></script><meta charset="utf-8">
+<title>课程封面 · 弧线模板</title>
+
+
+<style>
+@font-face{font-family:"DY";src:url("字体/douyuFont-2.otf") format("opentype"),local("DOUYU")}
+@font-face{font-family:"SHS";src:url("字体/SourceHanSansCN-VF.otf") format("opentype");font-weight:250 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:375px;height:256px;overflow:hidden;background:#fff}
+#cv{position:relative;width:375px;height:256px;overflow:hidden;font-family:"PingFang SC","Noto Sans SC",sans-serif}
+.abs{position:absolute}
+/* big sweeping arc across the whole cover */
+#arc1{left:-170px;top:-300px;width:640px;height:620px;border-radius:50%}
+/* arc that cradles the portrait */
+#arc2{left:96px;top:128px;width:540px;height:330px;border-radius:50%}
+#arc2b{left:112px;top:142px;width:520px;height:320px;border-radius:50%}
+#glow{right:-60px;top:-70px;width:220px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(47,201,246,.35),rgba(47,201,246,0) 70%)}
+#img{left:202px;top:-4px;width:185px;height:274px;object-fit:contain;object-position:bottom}
+#sub{left:26px;top:51px;height:24px;padding:0 12px;background:#fff;border-radius:12px 12px 12px 0;display:flex;align-items:center;font-size:14px;letter-spacing:.2em;white-space:nowrap}
+#title{left:26px;top:80px;width:200px;font-family:"DY","Noto Sans SC",sans-serif;font-size:18px;line-height:148%;letter-spacing:.24em;color:#fff;white-space:nowrap}
+#title.fb{font-weight:900;transform:skewX(-8deg);transform-origin:left}
+#bar{left:22px;top:177px;width:276px;height:22px;border-radius:6px}
+#chip{left:24px;top:179px;width:36px;height:18px;border-radius:4px;color:#fff;font-size:12px;font-weight:900;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;font-family:"SHS","Noto Sans SC",sans-serif}
+#cn{left:68px;top:178px;height:20px;display:flex;align-items:center;color:#fff;font-size:13px;font-weight:900;letter-spacing:.08em;font-family:"Noto Sans SC",sans-serif;white-space:nowrap}
+#en{left:26px;top:203px;font-size:13px;font-weight:600;line-height:18px;white-space:nowrap}
+</style></head><body>
+<div id="cv">
+  <div class="abs" id="bg" style="inset:0"></div>
+  <div class="abs" id="arc1"></div>
+  <div class="abs" id="glow"></div>
+  <div class="abs" id="arc2"></div>
+  <div class="abs" id="arc2b"></div>
+  <img class="abs" id="img" alt="">
+  <div class="abs" id="sub"></div>
+  <div class="abs" id="title"></div>
+  <div class="abs" id="bar"></div>
+  <div class="abs" id="chip">导师</div>
+  <div class="abs" id="cn"></div>
+  <div class="abs" id="en"></div>
+</div>
+<script src="素材/封面背景库/v1/backgrounds.js"></script>
+<script>
+// 色号：主色、撞色、字色（与课程色卡登记表一致）
+const PAL={1:['#4F8CF7','#FFE08A','#2456C8'],2:['#4CCFB0','#FFC2A8','#13806A'],3:['#9D8CF5','#C8F08F','#5B45C9'],4:['#FF8FA8','#8EDCF5','#C7365C'],
+           5:['#FFA86B','#A9B8FF','#B4500F'],6:['#5CC8F0','#FFB3C7','#0E6F99'],7:['#8CD47E','#D2B6F7','#357A29'],8:['#FFD15C','#9CCBFF','#8A5800']};
+const q=new URLSearchParams({...window.DATA.cover,c:window.DATA.c,img:window.DATA.cover?.img||window.DATA.teacher.img,sub:window.DATA.sub,title:window.DATA.title,cn:window.DATA.teacher.cn,en:window.DATA.teacher.en});
+const colorId=Object.prototype.hasOwnProperty.call(PAL,q.get('c'))?q.get('c'):'3';
+const c=PAL[colorId];
+const [M,K,X]=c;
+const rgba=(h,a)=>`rgba(${[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(',')},${a})`;
+const mix=(h,t,w='#FFFFFF')=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*t+parseInt(w.substr(i,2),16)*(1-t)).toString(16).padStart(2,'0')).join('');
+const $=id=>document.getElementById(id);
+$('bg').style.background=`radial-gradient(85% 120% at 0% 0%,${mix(M,.55)} 0%,${mix(M,.25)} 45%,transparent 75%),radial-gradient(80% 110% at 100% 100%,${mix(K,.7)} 0%,${mix(K,.3)} 45%,transparent 75%),#FFFFFF`;
+$('arc1').style.background=`linear-gradient(203deg,${rgba(K,.75)} 38%,${rgba(M,.25)} 74%)`;
+$('arc2').style.background=`linear-gradient(277deg,${M} 38%,${rgba(M,.15)} 93%)`;
+$('arc2b').style.background=`linear-gradient(275deg,${rgba(K,.75)} 30%,rgba(255,255,255,.9) 92%)`;
+// 默认按色号复用 v1 现成背景；显式 bgimg 优先，bg=v2 仅作旧版兼容。
+const customBackground=q.get('bgimg');
+const useLegacyBackground=!customBackground&&q.get('bg')==='v2';
+const backgroundPath=customBackground||(!useLegacyBackground&&window.COVER_BACKGROUNDS?.files[colorId]);
+if(!backgroundPath&&!useLegacyBackground)throw new Error('封面背景映射缺失：请检查素材/封面背景库/v1/backgrounds.js');
+window.coverBackground={colorId,path:backgroundPath||null,mode:customBackground?'custom':useLegacyBackground?'legacy-v2':'library-v1',status:'loading'};
+let backgroundReady=Promise.resolve();
+if(backgroundPath){
+  const backgroundURL=new URL(backgroundPath,location.href).href;
+  $('bg').style.background=`url("${backgroundURL}") center/cover no-repeat`;
+  for(const id of ['arc1','glow','arc2','arc2b'])$(id).style.display='none';
+  const backgroundImage=new Image();
+  backgroundImage.src=backgroundURL;
+  backgroundReady=backgroundImage.decode().then(()=>{
+    window.coverBackground.status='loaded';
+    window.coverBackground.width=backgroundImage.naturalWidth;
+    window.coverBackground.height=backgroundImage.naturalHeight;
+  }).catch(error=>{
+    window.coverBackground.status='error';
+    document.title='error:background';
+    throw new Error('封面背景加载失败：'+backgroundPath+'；'+error.message);
+  });
+}else{window.coverBackground.status='legacy';}
+// bg=v2：整幅淡彩渐变 + 一条大弧带（参考「哈佛·复原力」封面的弧线结构）
+if(useLegacyBackground){
+  $('bg').style.background=[
+    `radial-gradient(85% 120% at 0% 0%,${rgba(M,.55)} 0%,rgba(255,255,255,0) 70%)`,
+    `radial-gradient(80% 110% at 100% 100%,${rgba(K,.5)} 0%,rgba(255,255,255,0) 72%)`,
+    `linear-gradient(180deg,${mix(M,.26)} 0%,#FFFFFF 52%,${mix(K,.24)} 100%)`
+  ].join(',');
+  $('arc1').style.background=`linear-gradient(202.82deg,${rgba(K,.55)} 26%,${rgba(K,.12)} 58%,${rgba(M,.3)} 82%)`;
+  $('arc1').style.border='1.5px solid rgba(255,255,255,.7)';
+  $('arc1').style.boxShadow='0 18px 40px rgba(180,80,15,.05)';
+  $('arc2').style.background=`linear-gradient(277.54deg,${mix(M,.95)} 36%,rgba(255,255,255,.55) 92%)`;
+  $('arc2b').style.background=`linear-gradient(275.54deg,${rgba(K,.58)} 30%,rgba(255,255,255,.94) 92%)`;
+  $('glow').style.opacity='.55';
+}
+$('sub').style.color=X; $('sub').textContent=q.get('sub')??'女性身体的运动密码：';
+const t=$('title'); t.innerHTML=(q.get('title')??'从青春期到70岁的|科学指南').split('|').join('<br>');
+t.style.textShadow=q.get('stroke')!=='0'?[[1,0],[-1,0],[0,1],[0,-1],[.8,.8],[-.8,.8],[.8,-.8],[-.8,-.8]].map(([a,b])=>`${a*1.4}px ${b*1.4}px 0 ${X}`).join(',')+`,0 2px 3px ${rgba(mix(X,.6,'#000000'),.45)}`:`0 2px 2px ${rgba(mix(X,.6,'#000000'),.6)}`;
+// 课程名较长时用 ts 调小字号（px），默认 18
+if(q.get('ts')){t.style.fontSize=q.get('ts')+'px';t.style.width=(q.get('tw')??260)+'px'}
+// 标题行数多时用 tt 上移、tl 压缩行高，给下面留出导师条的位置
+if(q.get('tt')){t.style.top=q.get('tt')+'px'}
+if(q.get('tl')){t.style.lineHeight=q.get('tl')+'%'}
+// 默认：标题为实心主题色、无描边无投影。要回白字描边版，传 outline=1。
+if(q.get('fill')||q.get('outline')!=='1'){
+  t.style.color=q.get('tc')||X;
+  // 不设 font-weight：斗鱼字体只有一个字重，请求 900 会触发合成粗体，笔画缝隙会被撑出发白的细线
+  t.style.fontWeight=q.get('fw')||'normal';
+  t.style.textShadow='none';
+  t.style.letterSpacing=q.get('ls')||'.24em';
+  t.style.webkitTextStroke = '0';
+}
+$('bar').style.background=`linear-gradient(90deg,${rgba(X,.78)} 31%,${rgba(X,0)} 100%)`;
+$('chip').style.background=X;
+$('cn').textContent=q.get('cn')??'艾比·史密斯-瑞安博士';
+$('en').style.color=X; $('en').textContent=q.get('en')??'Abbie Smith-Ryan, Ph.D.';
+$('img').src=q.get('img')??'素材/示例讲师.png';
+// 横版半身抠图：ih=高度，il/it=左/上位置（px），左缘自动羽化
+if(q.get('ih')){const im=$('img');Object.assign(im.style,{height:q.get('ih')+'px',width:'auto',left:(q.get('il')??150)+'px',top:(q.get('it')??0)+'px',objectFit:'initial'});
+  im.style.webkitMaskImage=im.style.maskImage='linear-gradient(90deg,transparent 0,#000 9%)';}
+// 头衔后缀（如 医师助理、博士）
+if(q.get('ct')){const sp=document.createElement('span');sp.textContent=q.get('ct');sp.style.cssText='font-weight:500;font-size:12px;margin-left:6px;opacity:.95';$('cn').appendChild(sp);}
+Promise.all([backgroundReady,document.fonts.load("18px DY"),document.fonts.load("900 13px SHS")]).then(()=>document.fonts.ready).then(()=>{ if(!document.fonts.check("18px DY")) t.classList.add("fb");
+  $('img').decode().catch(()=>{}).then(()=>document.title='done')});
+</script>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

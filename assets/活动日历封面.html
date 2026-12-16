@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><script src="poster-theme.js"></script><script src="course.js"></script><meta charset="utf-8">
+<title>活动日历封面模板</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:108px;height:164px;overflow:hidden;background:#fff}
+svg{display:block}
+</style></head><body><div id="paper" style="position:absolute;inset:0;width:108px;height:164px"></div>
+<svg style="position:relative" id="sv" width="108" height="164" viewBox="0 0 108 164">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop id="bg0" offset="0"/><stop id="bg1" offset=".55"/><stop id="bg2" offset="1"/></linearGradient>
+    <linearGradient id="lens" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+    
+    <clipPath id="leaf"><path d="M31 0 C17 36 6 88 9 128 C34 136 72 134 108 122 L108 0 Z"/></clipPath>
+    <linearGradient id="leafg" x1=".3" y1="0" x2=".6" y2="1"><stop id="lf0" offset="0"/><stop id="lf1" offset=".45"/><stop id="lf2" offset="1"/></linearGradient>
+  </defs>
+  <image style="mask-image:linear-gradient(black 53%,transparent 76%)" id="img" clip-path="url(#leaf)" preserveAspectRatio="xMidYMid meet"/>
+  
+  
+  </svg>
+<script>
+const PAL={1:['#4F8CF7','#FFE08A','#2456C8'],2:['#4CCFB0','#FFC2A8','#13806A'],3:['#9D8CF5','#C8F08F','#5B45C9'],4:['#FF8FA8','#8EDCF5','#C7365C'],
+           5:['#FFA86B','#A9B8FF','#B4500F'],6:['#5CC8F0','#FFB3C7','#0E6F99'],7:['#8CD47E','#D2B6F7','#357A29'],8:['#FFD15C','#9CCBFF','#8A5800']};
+const q=new URLSearchParams({...window.DATA.calendar,c:window.DATA.c,img:window.DATA.calendar?.img||window.DATA.teacher.img,sub:window.DATA.sub,title:window.DATA.title,cn:window.DATA.teacher.cn,en:window.DATA.teacher.en});
+const [M,K,X]=PAL[q.get('c')]||PAL[2];
+const mix=(h,t,w='#FFFFFF')=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*t+parseInt(w.substr(i,2),16)*(1-t)).toString(16).padStart(2,'0')).join('');
+const $=id=>document.getElementById(id);
+const set=(id,a)=>Object.entries(a).forEach(([k,v])=>$(id).setAttribute(k,v));
+const im=$('img');
+set('img',{href:q.get('img')??'素材/示例讲师.png',x:q.get('il')??-20,y:q.get('it')??6,height:q.get('ih')??150,width:q.get('iw')??200});
+const pre=new Image();pre.src=im.getAttribute('href');Promise.all([pre.decode(),mountPoster($('paper'),window.DATA.c)]).then(()=>document.title='done');
+</script>
+</body></html>
+
+
