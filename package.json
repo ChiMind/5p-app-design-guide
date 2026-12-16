@@ -1,0 +1,1 @@
+{"name":"5p-app-design","private":true,"version":"1.1.0","engines":{"node":">=22.12"},"dependencies":{"playwright":"^1.50.0","sharp":"^0.34.2"}}

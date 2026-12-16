@@ -1,3 +1,129 @@
+# 5P 医学 APP 套图设计 · 新手上手指南
+
+用一份课程资料制作八张图。第一次建议先试做一张封面，确认标题和人像后再出整套。
+
+## 下载 v1.1.0
+
+| 文件 | 用途 |
+| --- | --- |
+| [完整 Skill 安装包](https://github.com/ChiMind/5p-app-design-guide/releases/download/v1.1.0/5p-app-design.zip) | 安装到 Codex，包含模板、字体、背景和高清导出脚本 |
+| [八种版式示例](https://github.com/ChiMind/5p-app-design-guide/releases/download/v1.1.0/5p-app-design-examples.zip) | 查看八种成品的 PNG 和 JPG，无需安装 |
+| [历史版完整资料](https://github.com/ChiMind/5p-app-design-guide/releases/tag/v1.0.0) | 37 个课程案例和旧版工具 |
+
+第一次使用请下载 **5p-app-design.zip**。GitHub 自动生成的 Source code 是仓库快照。照片、字体和品牌标识请按各自授权使用。
+
+## 1　换电脑怎么装
+
+把 **5p-app-design.zip** 保存到自己的云盘。新电脑装好 Codex 后，下载这个 ZIP，拖进 Codex 对话框，发送下面这句话。
+
+> 请检查附件 5p-app-design.zip，把里面的 5p-app-design 文件夹安装到我的用户级 ~/.agents/skills/ 下。如果同名技能已存在，先保留旧版。请检查 SKILL.md、assets、scripts 和 references 是否齐全，并告诉我安装路径。
+
+也可以手动解压。把包含 SKILL.md 的整个 5p-app-design 文件夹复制到下面的位置。没有对应目录时先新建。
+
+| 系统 | 复制后应当能找到的文件 |
+|---|---|
+| Windows | `%USERPROFILE%\.agents\skills\5p-app-design\SKILL.md` |
+| macOS / Linux | `~/.agents/skills/5p-app-design/SKILL.md` |
+
+Windows 可把 `%USERPROFILE%` 粘贴到文件管理器地址栏。Mac 在访达按 Command + Shift + G 输入 `~/`，按 Command + Shift + . 显示隐藏文件夹。检查只有一层同名文件夹。新开 Codex 对话，输入 `$5p-app-design` 选择技能。没出现时重启 Codex 再试。
+
+## 2　先看一次效果
+
+直接双击解压包中 `assets/课程封面_弧线.html`，用 Chrome 或 Edge 打开。其余 HTML 也能单独预览。无需安装字体或下载历史课程包。
+
+![六种版式示例](references/六版预览.jpg)
+
+想让 Codex 跑一次，在可写的项目文件夹里发送：
+
+> $5p-app-design 用自带示例做一张 APP 课程封面，放到当前项目的「第一次试做」里。请保留源文件，检查高清导出环境并导出 PNG 和 JPG。不要改动安装目录。
+
+## 3　制作自己的第一套图
+
+把课程资料和讲师照片一起发给 Codex。照片建议用清晰、已抠好背景的半身 PNG，高度至少 800 像素。要做扫码海报时附上真实二维码。
+
+```text
+$5p-app-design 请根据附件制作课程套图。
+课程全名《在亲密关系中建立安全感》，副名为「关系成长课」。
+讲师姓名、英文名、简介、目录和照片以附件为准。
+按规范查已有色号，新课自动选色。先给我看课程封面。
+我确认后再做另外七张，保留可编辑源文件和配色记录。
+没有提供的资料请标记待补，不要编造。
+```
+
+后续修改可以说「沿用上次色号，讲师向右移一点，标题保留原文，只重新导出封面和方图」。换电脑继续旧课时，同时带走该课程的源文件、配色记录和项目登记表。安装包只包含初始资料。
+
+## 4　八张图分别用在哪里
+
+| 用途 | 导出代号 | 像素尺寸 |
+|---|---|---|
+| APP 课程封面 | cover | 1500 × 1024 |
+| 课程详情长图 | detail | 宽 1500，高随内容变化 |
+| 手机海报 A，目录与数据 | poster | 默认 1500 × 2668，内容多时 1500 × 3248 |
+| 手机海报 B，讲师与要点 | posterB | 默认 1500 × 2668，内容多时 1500 × 3248 |
+| 活动日历无字封面 | calendar | 864 × 1312 |
+| 课程大纲图 | outline | 宽 1500，高随内容变化 |
+| 导师介绍长图 | mentor | 宽 1500，高随人数及内容变化 |
+| 微信小店方图 | square | 1200 × 1200 |
+
+**手机海报怎么选尺寸？** 两张海报分别从 375 × 667 标准版开始。使用导出脚本时，若目录、讲师介绍或要点与下一块内容重叠，会自动尝试 375 × 812 加长版。两种版式均按 4 倍输出。若加长版仍提示冲突，请让 Codex 调整内容或排版后重新导出。
+
+双击 HTML 时打开的是固定尺寸。先看「手机海报_标准」和「手机海报_标准B」，需要更多空间时再打开对应的加长版。可查看 [加长版示例](references/加长版预览.jpg)。
+
+海报示例保留「二维码待补」框。发布前替换演示内容，核对照片与字体授权、讲师信息、课程数据，并用手机实际扫码。
+
+### 怎样单独制作课程大纲？
+
+将课程安排发给 Codex，复制下面这句话。
+
+> $5p-app-design 请用课程大纲模板，根据附件按讲次整理主题与学习要点。标题栏跟随课程色号，不添加未提供的日期，底部不放 Logo。只导出课程大纲的 PNG、JPG 和可编辑源文件。
+
+[查看八周课程大纲示例](references/课程大纲预览.jpg)。可双击 assets/课程大纲.html 查看。手动编辑时，在 course.js 找到 outline，替换示例资料。time 是标题下的课程结构，rows 每行写成 `["第一讲","课程导入","",["认识课程目标","了解学习方法"]]`，第三项可填写日期。若只想沿用详情页目录，将 outline 的值改成 `{}`。下方环境配置完成后运行 `node scripts/render.cjs "./我的课程" "./大纲成品" outline`。
+
+### 怎样单独做一张导师介绍？
+
+把导师姓名、照片和简介发给 Codex，然后复制这句话。
+
+> $5p-app-design 请用导师介绍模板，按附件顺序排版。保留玫红标签和左右交替的撞色渐变。只用附件中的认证和教学经历，缺照片用剪影。只导出导师介绍的 PNG、JPG 和可编辑源文件。
+
+玫红标签和姓名，右侧人像用蜜桃橙到浅紫渐变，左侧人像用粉紫到奶黄渐变。保留浅色外圈，薄荷绿仅作外围衬底，避免覆盖撞色渐变。
+
+[查看双导师样张](references/导师介绍预览.jpg)。双击 assets/导师介绍.html 可预览。正式制作前将 course.js 中 mentors 里的两位示例导师换成自己的资料。每人一项，name 是姓名，tag 是标签，intro 是简介，certs 和 experience 分别填写认证和教学经历列表。把照片放进素材目录，img 填写如 `素材/导师一.png`，留空显示剪影。照片默认右、左交替。只有一位导师时，可把 mentors 改为 `[]`，直接复用课程讲师。旧课程请将原课程资料填入新版模板副本。
+
+在下方配置好导出环境后，运行 `node scripts/render.cjs "./我的课程" "./导师成品" mentor` 可单独出图。省略最后的 mentor 则导出完整八张图。
+
+## 5　可选的手动高清导出
+
+只想预览可跳过本节。高清导出使用 Node.js 22.12 或更高版本、npm、Playwright、Sharp，以及 Chrome、Edge 或 Playwright Chromium。首次安装依赖通常需要联网。可以把本节交给 Codex 操作。
+
+1. 把解压后的整个技能目录复制到可写位置作为工作副本。在副本里把 assets 整个复制一份，命名为「我的课程」。
+2. 修改「我的课程/course.js」里的标题、色号和图片路径。标题用 `|` 换行。照片放在「我的课程/素材」内，填写如 `素材/讲师.png`。不要单独移动 HTML。
+3. 在工作副本中打开终端，确认能看到 package.json 和 scripts。执行以下命令。
+
+```sh
+npm install
+node scripts/render.cjs "./我的课程" "./成品-v1"
+```
+
+找不到浏览器时运行 `npx playwright install chromium` 后重试。只需两张图时使用 `node scripts/render.cjs "./我的课程" "./成品-v2" cover,square`。如果输出文件夹已经存在，请换一个新名字。
+
+## 常见问题
+
+- **打开后没图或字体不对**　先把 ZIP 完整解压，检查 course.js、字体和素材目录是否与十个 HTML 在一起。检查文件名和大小写。
+- **文字太多怎么办**　请 Codex 调整断行与字号。长目录放详情页，海报只列精选条目。发布前查看手机缩略图。
+- **如何换颜色**　查看 [八色总览](references/8色背景总览.png)，指定 1–8 号之一。新课程建议按 [版式与选色](references/版式与选色.md) 处理。
+- **哪些文件要保存**　保留安装 ZIP、各课程源文件及登记记录。安装 ZIP 包含两套八色背景、字体、示例和渲染脚本。历史案例另见 [原规范仓库](https://github.com/ChiMind/5p-app-design-guide) 和 [原始完整包](https://github.com/ChiMind/5p-app-design-guide/releases/tag/v1.0.0)。
+
+
+## 海报与日历通用背景
+
+手机海报 A、B 和活动日历共用 assets/素材/海报通用背景图.jpg。保留 poster-theme.js 和原图，修改 course.js 的 c 即可同步切换。6 号天青直接使用原图，其余七色在浏览器中按色卡映射。背景按画幅铺满，检查人像底部渐隐和文字对比度。参见 [八色通用背景](references/八色通用背景.jpg)。
+
+
+---
+
+<details>
+<summary>展开查看原版设计规范与 starter.zip 使用指南</summary>
+
 # 5P 医学 APP 套图设计规范
 
 用同一套配色和排版，做出一门课的封面、详情长图和推广海报。第一次使用，先用浏览器打开示例，改一次标题和颜色。预览这一步不用安装开发工具。
@@ -9,7 +135,7 @@
 | 你想做什么 | 下载什么 |
 | --- | --- |
 | 试做一张封面、看一张详情长图 | [新手包 starter.zip](https://github.com/ChiMind/5p-app-design-guide/raw/refs/heads/main/starter.zip)，约 25 MB，含两套模板、字体、8 张背景和示例数据 |
-| 查阅全部设计规范、找课程案例、使用其他版式 | [完整资料下载页](https://github.com/ChiMind/5p-app-design-guide/releases/latest)，在 **Assets** 下选择 **5p-app-design-full.zip** |
+| 查阅全部设计规范、找课程案例、使用其他版式 | [完整资料下载页](https://github.com/ChiMind/5p-app-design-guide/releases/tag/v1.0.0)，在 **Assets** 下选择 **5p-app-design-full.zip** |
 | 只看设计规则 | 直接阅读 [封面制作流程](./封面制作流程.md) 和 [课程色号矩阵](./课程色号矩阵.md) |
 
 完整包单独放在 Releases。仓库首页的 **Code → Download ZIP** 和发布页的 **Source code** 只包含仓库文件。
@@ -57,3 +183,7 @@
 - 旧版渲染脚本可能包含原电脑的盘符、浏览器位置和依赖路径。运行前先核对路径及输出目录，在副本中测试。部分脚本需要 Node.js、Playwright、Sharp 或 Python 依赖。
 - 公开下载不代表取得照片、品牌标识、字体或模型的再使用授权。对外发布前请核实相应许可。
 
+
+
+
+</details>
