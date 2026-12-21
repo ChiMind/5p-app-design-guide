@@ -1,6 +1,7 @@
 const fs=require('node:fs'), path=require('node:path'), {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright'), sharp=require('sharp');
 const formats={
+ wechat:['公众号首图',564,240,4],
  cover:['课程封面_弧线',375,256,4],
  outline:['课程大纲',750,1000,2],
  mentor:['导师介绍',375,812,4],
@@ -20,7 +21,9 @@ async function launch(){
 async function main(){
  const [src,dst,selection]=process.argv.slice(2);
  const list=selection?selection.split(','):Object.keys(formats);
- if(!src||!dst||list.some(k=>!Object.hasOwn(formats,k))) throw Error('node scripts/render.cjs <课程目录> <新输出目录> [cover,detail,poster,posterB,calendar,square,mentor,outline]');
+ if(list.includes('cover')&&!list.includes('wechat'))list.splice(list.indexOf('cover')+1,0,'wechat');
+ if(list.includes('appOnly'))list[list.indexOf('appOnly')]='cover';
+ if(!src||!dst||list.some(k=>!Object.hasOwn(formats,k))) throw Error('node scripts/render.cjs <课程目录> <新输出目录> [cover,wechat,appOnly,detail,poster,posterB,calendar,square,mentor,outline]');
  if(fs.existsSync(dst)) throw Error('输出目录已存在，请换新目录');
  const browser=await launch();
  try{
@@ -70,7 +73,7 @@ async function main(){
    }
   }
   const png=await page.screenshot({path:path.join(dst,name+'.png'),animations:'disabled'});
-  const info=await sharp(png).flatten({background:'#fff'}).jpeg({quality:95,chromaSubsampling:'4:4:4'}).toFile(path.join(dst,name+'.jpg'));
+  const info=await (key==='wechat'?sharp(png).resize(940,400):sharp(png)).flatten({background:'#fff'}).jpeg({quality:95,chromaSubsampling:'4:4:4'}).toFile(path.join(dst,name+'.jpg'));
   console.log(key,info.width,info.height);
   await page.close();
   break;

@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><script src="course.js"></script><script src="素材/封面背景库/v1/backgrounds.js"></script>
+<style>
+@font-face{font-family:H;src:url(字体/SourceHanSansCN-VF.otf);font-weight:200 900}@font-face{font-family:D;src:url(字体/douyuFont-2.otf)}
+*{margin:0;box-sizing:border-box}body{font:600 12px H;color:#292046}body>*{position:absolute;left:28px}
+#bg{inset:0;width:564px;height:240px;object-fit:cover}#logo{width:40px;top:10px;left:498px}
+header{top:20px;padding:4px 12px;border-radius:20px 20px 20px 0;background:white;color:var(--p);letter-spacing:1.4px}
+h1{top:56px;font:23px/1.48 D;white-space:pre;color:var(--p)}span{font:900 34px Arial;letter-spacing:-2px}
+aside{top:164px;background:#ffffffbc;border-radius:7px;font:800 14px H;padding:6px 12px}small{display:block;color:var(--p);font:600 10px/1.7 Arial;letter-spacing:.3px}
+figure{left:340px;top:89px;display:flex;isolation:isolate}figure img{width:110px;height:142px;object-fit:cover;border:3px solid white;border-radius:60px}figure img+img{margin:-40px 0 0 -21px;z-index:-1}figure img:only-child{object-position:center top;width:168px;height:185px;margin:-43px 0 0 21px;border-radius:90px}
+</style>
+<body><img id=bg><header></header><h1></h1><aside></aside><figure></figure>
+<script>
+(async()=>{
+const d=DATA,q=s=>document.querySelector(s),h=q('h1'),t=d.teacher||{},colors='2456C8 13806A 5B45C9 C7365C B4500F 0E6F99 357A29 8A5800'.split(' ');
+document.body.style.setProperty('--p','#'+colors[d.c-1]);bg.src=COVER_BACKGROUNDS.files[d.c];
+q('header').textContent=d.sub;
+const title=d.wechatTitle||d.title;
+if(title.replaceAll('|','')!==d.title.replaceAll('|',''))throw Error('首图标题不一致');
+for(const part of title.replaceAll('|','\n').split(/(5∶1)/)){if(part==='5∶1'){let s=document.createElement('span');s.textContent=part;h.append(s)}else h.append(part)}
+q('aside').textContent=d.names||t.cn;let en=document.createElement('small');en.textContent=d.en||t.en||'';q('aside').append(en);
+for(const src of d.photo||[t.img]){let i=new Image();i.src=src;q('figure').append(i)}
+await document.fonts.ready;
+for(let n=23;n>=16;n--){h.style.fontSize=n+'px';if(h.offsetWidth<=300&&h.offsetHeight<=101)break}
+if(h.offsetWidth>300||h.offsetHeight>101||q('aside').offsetWidth>300||q('header').offsetWidth>450)throw Error('请调整首图断行或姓名排版');
+document.title='done'
+})().catch(e=>document.title='error '+e)
+</script>

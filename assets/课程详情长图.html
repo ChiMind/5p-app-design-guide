@@ -103,12 +103,12 @@ function render(D){
   }
   const h=t=>`<div class="h"><span class="ic"><i></i><i></i></span><b>${t}</b></div>`;
   let html=`<div class="sub">${esc(D.sub)}</div><div class="title">${D.title.split("|").map(t=>`<span class="gt">${esc(t)}</span>`).join("<br>")}</div>`;
-  html+=`<div class="stack"><div class="b1"></div><div class="b2"></div><div class="f"><p>${esc(D.lead)}</p></div><div class="corner"></div></div>`;
+  html+=h('导语')+`<div class="stack"><div class="b1"></div><div class="b2"></div><div class="f"><p>${esc(D.lead)}</p></div><div class="corner"></div></div>`;
   html+=`<div class="box"><span class="tab">课程介绍</span>${D.intro.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
-  if(D.states)html+=h('三种状态')+`<div class="st3">${D.states.map(s=>`<div><em></em><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></div>`).join('')}</div>`;
-  if(D.toc)html+=h('课程目录')+`<div class="toc">${D.toc.map((t,i)=>`<div><em>${String(i+1).padStart(2,'0')}</em><div><h5>${esc(t[0])}</h5><span>${esc(t[1])}</span></div></div>`).join('')}</div>`;
-  html+=h('你将获得')+`<div class="gain">${D.gains.map((g,i)=>`<div><em>${String(i+1).padStart(2,'0')}</em><div><h5>${esc(g[0])}</h5><span>${esc(g[1])}</span></div></div>`).join('')}</div>`;
-  if(D.aud)html+=h('适合人群')+`<div class="aud">${D.aud.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`;
+  if(D.showStates && D.states)html+=h('三种状态')+`<div class="st3">${D.states.map(s=>`<div><em></em><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></div>`).join('')}</div>`;
+  if(D.toc)html+=h('目录')+`<div class="toc">${D.toc.map((t,i)=>`<div><em>${String(i+1).padStart(2,'0')}</em><div><h5>${esc(t[0])}</h5><span>${esc(t[1])}</span></div></div>`).join('')}</div>`;
+  html+=h('你将获得')+`<div class="gain">${D.gains.map((g,i)=>`<div><em>${String.fromCodePoint(0x2460+i)}</em><div><h5>${esc(g[0])}</h5><span>${esc(g[1])}</span></div></div>`).join('')}</div>`;
+  if(D.showAudience && D.aud)html+=h('适合人群')+`<div class="aud">${D.aud.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`;
   const pic=T=>T.img
     ? `<div class="pic"><div class="cir"><img src="${T.img}" style="left:${T.x??-14}px;top:${T.y??-22}px;width:${T.w??156}px"></div><div class="hw" style="height:86px"><img src="${T.img}" style="left:${(T.x??-14)+14}px;top:${(T.y??-22)+22}px;width:${T.w??156}px"></div></div>`
     : `<div class="pic"><div class="cir ini">${esc(T.ini||T.cn)}</div></div>`;
