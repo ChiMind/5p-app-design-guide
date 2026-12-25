@@ -1,24 +1,22 @@
 # 5P 医学 APP 套图设计 · 新手上手指南
 
-用一份课程资料制作八张图。第一次建议先试做一张封面，确认标题和人像后再出整套。
+用一份课程资料制作九张图。第一次建议先试做一张封面，确认标题和人像后再出整套。
 
-## 下载 v1.1.0
+## 下载当前版
 
-| 文件 | 用途 |
-| --- | --- |
-| [完整 Skill 安装包](https://github.com/ChiMind/5p-app-design-guide/releases/download/v1.1.0/5p-app-design.zip) | 安装到 Codex，包含模板、字体、背景和高清导出脚本 |
-| [八种版式示例](https://github.com/ChiMind/5p-app-design-guide/releases/download/v1.1.0/5p-app-design-examples.zip) | 查看八种成品的 PNG 和 JPG，无需安装 |
-| [历史版完整资料](https://github.com/ChiMind/5p-app-design-guide/releases/tag/v1.0.0) | 37 个课程案例和旧版工具 |
+[下载最新版 Skill（主分支 ZIP）](https://github.com/ChiMind/5p-app-design-guide/archive/refs/heads/main.zip) · [查看活动日历有字版样稿](references/活动日历叶片文字版.jpg)
 
-第一次使用请下载 **5p-app-design.zip**。GitHub 自动生成的 Source code 是仓库快照。照片、字体和品牌标识请按各自授权使用。
+**活动日历默认使用叶片有字版。** 上方 864 × 864 区域依次显示副标题、课程标题、讲师姓名和彩色人像。底部 448 像素延续叶片渐变，仅这部分留空。旧项目请先备份，再同步新版日历模板、poster-theme.js 和 detail-palette.js。
+
+旧版 v1.1.0 安装包和示例仅供历史查阅。照片、字体和品牌标识请按各自授权使用。
 
 ## 1　换电脑怎么装
 
-把 **5p-app-design.zip** 保存到自己的云盘。新电脑装好 Codex 后，下载这个 ZIP，拖进 Codex 对话框，发送下面这句话。
+将下载的主分支 ZIP 拖进 Codex 对话框，发送下面这句话。
 
-> 请检查附件 5p-app-design.zip，把里面的 5p-app-design 文件夹安装到我的用户级 ~/.agents/skills/ 下。如果同名技能已存在，先保留旧版。请检查 SKILL.md、assets、scripts 和 references 是否齐全，并告诉我安装路径。
+> 请将压缩包中含 SKILL.md 的目录安装到 ~/.agents/skills/5p-app-design/，保留 assets、scripts、references、package.json 和 README.md。已有同名技能时先备份。检查安装路径，确认活动日历使用叶片有字版。
 
-也可以手动解压。把包含 SKILL.md 的整个 5p-app-design 文件夹复制到下面的位置。没有对应目录时先新建。
+手动安装时，将解压后的 5p-app-design-guide-main 文件夹改名为 5p-app-design，复制到下方对应位置。
 
 | 系统 | 复制后应当能找到的文件 |
 |---|---|
@@ -46,21 +44,22 @@ $5p-app-design 请根据附件制作课程套图。
 课程全名《在亲密关系中建立安全感》，副名为「关系成长课」。
 讲师姓名、英文名、简介、目录和照片以附件为准。
 按规范查已有色号，新课自动选色。先给我看课程封面。
-我确认后再做另外七张，保留可编辑源文件和配色记录。
+我确认后再做其余版式，保留可编辑源文件和配色记录。
 没有提供的资料请标记待补，不要编造。
 ```
 
 后续修改可以说「沿用上次色号，讲师向右移一点，标题保留原文，只重新导出封面和方图」。换电脑继续旧课时，同时带走该课程的源文件、配色记录和项目登记表。安装包只包含初始资料。
 
-## 4　八张图分别用在哪里
+## 4　九张图分别用在哪里
 
 | 用途 | 导出代号 | 像素尺寸 |
 |---|---|---|
 | APP 课程封面 | cover | 1500 × 1024 |
+| 公众号首图 | wechat | JPG 940 × 400，PNG 2256 × 960 |
 | 课程详情长图 | detail | 宽 1500，高随内容变化 |
 | 手机海报 A，目录与数据 | poster | 默认 1500 × 2668，内容多时 1500 × 3248 |
 | 手机海报 B，讲师与要点 | posterB | 默认 1500 × 2668，内容多时 1500 × 3248 |
-| 活动日历无字封面 | calendar | 864 × 1312 |
+| 活动日历封面（叶片有字版） | calendar | 864 × 1312 |
 | 课程大纲图 | outline | 宽 1500，高随内容变化 |
 | 导师介绍长图 | mentor | 宽 1500，高随人数及内容变化 |
 | 微信小店方图 | square | 1200 × 1200 |
@@ -89,7 +88,7 @@ $5p-app-design 请根据附件制作课程套图。
 
 [查看双导师样张](references/导师介绍预览.jpg)。双击 assets/导师介绍.html 可预览。正式制作前将 course.js 中 mentors 里的两位示例导师换成自己的资料。每人一项，name 是姓名，tag 是标签，intro 是简介，certs 和 experience 分别填写认证和教学经历列表。把照片放进素材目录，img 填写如 `素材/导师一.png`，留空显示剪影。照片默认右、左交替。只有一位导师时，可把 mentors 改为 `[]`，直接复用课程讲师。旧课程请将原课程资料填入新版模板副本。
 
-在下方配置好导出环境后，运行 `node scripts/render.cjs "./我的课程" "./导师成品" mentor` 可单独出图。省略最后的 mentor 则导出完整八张图。
+在下方配置好导出环境后，运行 `node scripts/render.cjs "./我的课程" "./导师成品" mentor` 可单独出图。省略最后的 mentor 则导出完整九张图。
 
 ## 5　可选的手动高清导出
 
@@ -110,13 +109,13 @@ node scripts/render.cjs "./我的课程" "./成品-v1"
 
 - **打开后没图或字体不对**　先把 ZIP 完整解压，检查 course.js、字体和素材目录是否与十个 HTML 在一起。检查文件名和大小写。
 - **文字太多怎么办**　请 Codex 调整断行与字号。长目录放详情页，海报只列精选条目。发布前查看手机缩略图。
-- **如何换颜色**　查看 [八色总览](references/8色背景总览.png)，指定 1–8 号之一。新课程建议按 [版式与选色](references/版式与选色.md) 处理。
-- **哪些文件要保存**　保留安装 ZIP、各课程源文件及登记记录。安装 ZIP 包含两套八色背景、字体、示例和渲染脚本。历史案例另见 [原规范仓库](https://github.com/ChiMind/5p-app-design-guide) 和 [原始完整包](https://github.com/ChiMind/5p-app-design-guide/releases/tag/v1.0.0)。
+- **如何换颜色**　查看 [11 色总览](references/11色花瓣背景总览.jpg)，指定 1–11 号之一。新课程建议按 [版式与选色](references/版式与选色.md) 处理。
+- **哪些文件要保存**　保留安装 ZIP、各课程源文件及登记记录。安装 ZIP 包含两套 11 色背景、字体、示例和渲染脚本。历史案例另见 [原规范仓库](https://github.com/ChiMind/5p-app-design-guide) 和 [原始完整包](https://github.com/ChiMind/5p-app-design-guide/releases/tag/v1.0.0)。
 
 
 ## 海报与日历通用背景
 
-手机海报 A、B 和活动日历共用 assets/素材/海报通用背景图.jpg。保留 poster-theme.js 和原图，修改 course.js 的 c 即可同步切换。6 号天青直接使用原图，其余七色在浏览器中按色卡映射。背景按画幅铺满，检查人像底部渐隐和文字对比度。参见 [八色通用背景](references/八色通用背景.jpg)。
+手机海报 A、B 和活动日历共用 assets/素材/海报通用背景图.jpg。保留 poster-theme.js 和原图，修改 course.js 的 c 即可同步切换。6 号天青直接使用原图，其余十色在浏览器中按色卡映射。背景按画幅铺满，检查人像底部渐隐和文字对比度。参见 [八色通用背景](references/八色通用背景.jpg)。
 
 
 ---
