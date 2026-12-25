@@ -31,7 +31,8 @@ async function main(){
  for(const key of new Set(list)){
   const poster=key==='poster'||key==='posterB';
   for(const long of (poster?[false,true]:[false])){
-  const [base,width,normalHeight,scale]=formats[key];
+  const leaf=key==='calendar' && fs.readFileSync(path.join(src,'活动日历封面.html'),'utf8').includes('leaf-text-v1');
+  const [base,width,normalHeight,scale]=leaf?['活动日历封面',864,1312,1]:formats[key];
   const name=long?base.replace('标准','加长'):base;
   const height=long?812:normalHeight;
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:scale,offline:true});

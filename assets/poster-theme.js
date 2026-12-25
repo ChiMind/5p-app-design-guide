@@ -1,8 +1,8 @@
 /* 原图保留在素材目录。把原图的青、粉两个通道映射到课程主色和辅助色。 */
 function mountPoster(element,c) {
-  const pairs=['4F8CF7 FFE08A','4CCFB0 FFC2A8','9D8CF5 C8F08F','FF8FA8 8EDCF5','FFA86B A9B8FF','5CC8F0 FFB3C7','8CD47E D2B6F7','FFD15C 9CCBFF'];
+  const pairs=['4F8CF7 FFE08A','4CCFB0 FFC2A8','9D8CF5 C8F08F','FF8FA8 8EDCF5','FFA86B A9B8FF','5CC8F0 FFB3C7','8CD47E D2B6F7','FFD15C 9CCBFF','6332D6 D7F247','6C47A0 5FBD73','C04E99 81D348'];
   const pair=pairs[Number(c)-1];
-  if(!pair)throw Error('课程色号须为1–8');
+  if(!pair)throw Error('课程色号须为1–11');
   const [main,accent]=pair.split(' ').map(hex=>hex.match(/../g).map(x=>parseInt(x,16)/255));
   const matrix=main.map((m,i)=>{
     const a=(1-m)*1.24,b=(1-accent[i])*1.38;

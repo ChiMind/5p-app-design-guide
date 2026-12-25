@@ -11,7 +11,7 @@ figure{left:340px;top:89px;display:flex;isolation:isolate}figure img{width:110px
 <body><img id=bg><header></header><h1></h1><aside></aside><figure></figure>
 <script>
 (async()=>{
-const d=DATA,q=s=>document.querySelector(s),h=q('h1'),t=d.teacher||{},colors='2456C8 13806A 5B45C9 C7365C B4500F 0E6F99 357A29 8A5800'.split(' ');
+const d=DATA,q=s=>document.querySelector(s),h=q('h1'),t=d.teacher||{},colors='2456C8 13806A 5B45C9 C7365C B4500F 0E6F99 357A29 8A5800 5126B7 583783 98346F'.split(' ');
 document.body.style.setProperty('--p','#'+colors[d.c-1]);bg.src=COVER_BACKGROUNDS.files[d.c];
 q('header').textContent=d.sub;
 const title=d.wechatTitle||d.title;

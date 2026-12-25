@@ -12,12 +12,7 @@ window.DATA = {
     "tw": 320,
     "tl": 135
   },
-  "calendar": {
-    "ih": 158,
-    "il": -44,
-    "it": 6,
-    "iw": 198
-  },
+  "calendar": {},
   "teacher": {
     "bx": -8,
     "cn": "示例讲师",

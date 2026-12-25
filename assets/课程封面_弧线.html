@@ -43,7 +43,7 @@ html,body{width:375px;height:256px;overflow:hidden;background:#fff}
 <script>
 // 色号：主色、撞色、字色（与课程色卡登记表一致）
 const PAL={1:['#4F8CF7','#FFE08A','#2456C8'],2:['#4CCFB0','#FFC2A8','#13806A'],3:['#9D8CF5','#C8F08F','#5B45C9'],4:['#FF8FA8','#8EDCF5','#C7365C'],
-           5:['#FFA86B','#A9B8FF','#B4500F'],6:['#5CC8F0','#FFB3C7','#0E6F99'],7:['#8CD47E','#D2B6F7','#357A29'],8:['#FFD15C','#9CCBFF','#8A5800']};
+           5:['#FFA86B','#A9B8FF','#B4500F'],6:['#5CC8F0','#FFB3C7','#0E6F99'],7:['#8CD47E','#D2B6F7','#357A29'],8:['#FFD15C','#9CCBFF','#8A5800'],9:["#6332D6","#D7F247","#5126B7"],10:["#6C47A0","#5FBD73","#583783"],11:["#C04E99","#81D348","#98346F"]};
 const q=new URLSearchParams({...window.DATA.cover,c:window.DATA.c,img:window.DATA.cover?.img||window.DATA.teacher.img,sub:window.DATA.sub,title:window.DATA.title,cn:window.DATA.teacher.cn,en:window.DATA.teacher.en});
 const colorId=Object.prototype.hasOwnProperty.call(PAL,q.get('c'))?q.get('c'):'3';
 const c=PAL[colorId];

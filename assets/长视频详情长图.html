@@ -1,0 +1,148 @@
+<!doctype html>
+<html><head><script src="course.js"></script><meta charset="utf-8">
+<title>课程详情长图模板</title>
+
+
+<style>
+@font-face{font-family:"DY";src:url("字体/douyuFont-2.otf") format("opentype")}
+@font-face{font-family:"SHS";src:url("字体/SourceHanSansCN-VF.otf") format("opentype");font-weight:250 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:375px;background:#fff}
+body{font-family:"PingFang SC","SHS",sans-serif;color:var(--ink);position:relative;overflow:hidden}
+#hd{position:absolute;left:0;top:0;width:375px;height:300px;background:linear-gradient(180deg,var(--l1) 0%,rgba(255,255,255,0) 100%)}
+#ring{position:absolute;left:-74px;top:30px;width:384px;height:384px;border-radius:50%;border:2px solid var(--kring)}
+.wrap{position:relative;padding:30px 15px 28px}
+/* title */
+.sub{text-align:center;font-size:13px;font-weight:600;letter-spacing:.32em;color:var(--x)}
+.title{margin-top:6px;text-align:center;font-family:"DY",sans-serif;font-size:21px;line-height:148%;letter-spacing:.1em}
+.gt{background:linear-gradient(90deg,var(--x) 0%,var(--kd) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* intro stacked card */
+.stack{position:relative;margin:22px 0 0 10px;width:335px}
+.stack .b1,.stack .b2{position:absolute;inset:0;border-radius:3px}
+.stack .b1{transform:translate(-16px,15px);background:var(--m40)}
+.stack .b2{transform:translate(-7px,6px);background:var(--m)}
+.stack .f{position:relative;background:#fff;box-shadow:0 0 8px rgba(3,40,22,.24);padding:20px 18px 22px;overflow:hidden}
+.stack .f::before{content:"";position:absolute;right:-30px;top:-20px;width:150px;height:110px;border-radius:50%;background:var(--m15)}
+.stack .f::after{content:"";position:absolute;right:-10px;bottom:-40px;width:170px;height:110px;border-radius:50%;background:var(--k15)}
+.stack p{position:relative;z-index:1;font-size:14px;line-height:22px;text-align:justify;letter-spacing:.04em;color:var(--ink)}
+.stack .corner{position:absolute;left:-16px;bottom:-19px;width:78px;height:34px;background:linear-gradient(50deg,rgba(255,255,255,0) 35%,var(--m) 63%)}
+/* boxed section */
+.box{position:relative;margin-top:44px;border:.6px solid var(--xa);border-radius:12px;padding:44px 15px 18px;background:#fff}
+.tab{position:absolute;left:-.6px;top:-.6px;height:24px;padding:0 14px;display:flex;align-items:center;font-size:13px;letter-spacing:.08em;color:#fff;background:linear-gradient(90deg,var(--x) 0%,var(--kd) 100%);border-radius:12px 0 12px 0}
+.box p{font-size:14px;line-height:24px;text-align:justify;letter-spacing:.04em;color:var(--ink)}
+.box p+p{margin-top:10px}
+/* section heading */
+.h{display:flex;align-items:center;gap:12px;margin:36px 0 16px 1px}
+.h .ic{position:relative;width:29px;height:20px;flex:none}
+.h .ic i{position:absolute;top:0;width:20px;height:20px;border-radius:18px}
+.h .ic i:first-child{left:0;background:var(--x)}
+.h .ic i:last-child{left:9px;background:var(--kglass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.h b{font-size:18px;font-weight:600;letter-spacing:.2em;color:var(--x)}
+/* toc */
+.toc{display:grid;gap:10px}
+.toc>div{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:10px;background:#fff;border:.6px solid var(--xa);border-radius:12px;padding:12px 14px}
+.toc em{font-style:normal;font-family:"DY",sans-serif;font-size:22px;color:var(--kn);text-align:center}
+.toc h5{font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--xd)}
+.toc span{display:block;font-size:12px;line-height:19px;color:var(--ink);margin-top:2px;letter-spacing:.03em}
+/* gains */
+.gain{display:grid;gap:10px}
+.gain>div{position:relative;display:grid;grid-template-columns:52px 1fr;align-items:center;gap:12px;border-radius:24px;padding:18px 18px 18px 12px}
+.gain>div::before{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(90deg,var(--m20) 20%,var(--k25) 95%);opacity:.75}
+.gain em{position:relative;font-style:normal;font-size:40px;font-weight:300;line-height:22px;text-align:center;color:var(--kn)}
+.gain h5{position:relative;font-size:16px;line-height:22px;font-weight:600;letter-spacing:.14em;color:var(--xd)}
+.gain span{position:relative;display:block;font-size:12px;line-height:20px;letter-spacing:.04em;color:var(--ink);margin-top:6px}
+/* audience */
+.aud{display:flex;flex-wrap:wrap;gap:8px}
+/* 三种状态速查 */
+.st3{display:grid;gap:9px}
+.st3>div{display:grid;grid-template-columns:6px minmax(0,1fr);gap:13px;padding:13px 15px;background:#fff;border:.6px solid var(--xa);border-radius:12px}
+.st3 em{display:block;border-radius:4px;background:var(--x)}
+.st3>div:nth-child(2) em{background:var(--kd)}
+.st3>div:nth-child(3) em{background:var(--ink)}
+.st3 b{display:block;font-size:15px;font-weight:600;letter-spacing:.1em;color:var(--xd)}
+.st3 span{display:block;font-size:12px;line-height:19px;color:var(--ink);margin-top:3px;letter-spacing:.03em}
+.aud span{font-size:12.5px;line-height:18px;padding:7px 12px;border-radius:14px 14px 14px 0;background:var(--k25);color:var(--xd);letter-spacing:.03em}
+/* mentor */
+.mt-wrap[data-sep]{
+    margin-top:26px;padding-top:24px;border-top:.6px dashed var(--xa)}
+.mt{position:relative;display:grid;grid-template-columns:1fr 150px;gap:6px;align-items:end;margin-top:-4px}
+.mt .nm{display:inline-flex;align-items:center;height:24px;padding:0 14px;border-radius:12px 12px 12px 0;background:linear-gradient(90deg,var(--x) 0%,var(--kd) 100%);color:#fff;font-family:"SHS",sans-serif;font-weight:900;font-size:14px;letter-spacing:.04em}
+.mt .en{font-family:"Fahkwang",sans-serif;font-weight:700;font-size:12px;color:var(--x);margin-top:8px}
+.mt .tt{font-size:12px;font-weight:600;color:var(--xd);margin-top:6px;letter-spacing:.06em}
+.pic{position:relative;width:150px;height:150px}
+.pic .cir{position:absolute;left:14px;top:22px;width:128px;height:128px;border-radius:64px;background:linear-gradient(180deg,var(--k) 0%,var(--m) 100%);overflow:hidden}
+.pic .cir.ini{display:grid;place-items:center;font-family:"SHS",sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em;color:var(--xd);background:linear-gradient(180deg,var(--m20) 0%,var(--k25) 100%)}
+.pic img{position:absolute;display:block}
+.pic .hw{position:absolute;left:0;top:0;width:150px;overflow:hidden}
+.bul{margin-top:14px;display:grid;gap:4px}
+.bul li{list-style:none;position:relative;padding-left:12px;font-size:11.5px;line-height:18px;letter-spacing:.08em;color:var(--xd)}
+.bul li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--kn)}
+.disc{margin-top:28px;padding:12px 14px;border-radius:10px;background:var(--m10);font-size:10px;line-height:16px;color:#6b7a77;text-align:justify;letter-spacing:.03em}
+</style></head><body>
+<div id="hd"></div><div id="ring"></div>
+<div class="wrap" id="app"></div>
+<script src="素材/封面背景库/v1/backgrounds.js"></script>
+<script>
+const ORIGINAL_PAL={1:['#4F8CF7','#FFE08A','#2456C8'],2:['#4CCFB0','#FFC2A8','#13806A'],3:['#9D8CF5','#C8F08F','#5B45C9'],4:['#FF8FA8','#8EDCF5','#C7365C'],
+           5:['#FFA86B','#A9B8FF','#B4500F'],6:['#5CC8F0','#FFB3C7','#0E6F99'],7:['#8CD47E','#D2B6F7','#357A29'],8:['#FFD15C','#9CCBFF','#8A5800']};
+const mix=(h,t,w='#FFFFFF')=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*t+parseInt(w.substr(i,2),16)*(1-t)).toString(16).padStart(2,'0')).join('');
+const rgba=(h,a)=>`rgba(${[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(',')},${a})`;
+const PAL={...ORIGINAL_PAL,9:['#6332D6','#D7F247','#5126B7'],10:['#6C47A0','#5FBD73','#583783'],11:['#C04E99','#81D348','#98346F']};
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function render(D){
+  const [M,K,X]=PAL[D.c]||PAL[2], r=document.documentElement.style;
+  Object.entries({'--m':mix(M,.55),'--m40':mix(M,.3),'--m20':mix(M,.28),'--m15':mix(M,.12),'--m10':mix(M,.08),'--l1':mix(M,.42),
+    '--k':mix(K,.8),'--k25':mix(K,.3),'--k15':mix(K,.18),'--kn':mix(K,.85,'#000000'),'--kd':mix(K,.62,'#000000'),
+    '--kring':rgba(K,.5),'--kglass':rgba(K,.55),'--x':X,'--xd':mix(X,.82,'#000000'),'--xa':rgba(X,.55),'--ink':mix(X,.5,'#1B1F24')}).forEach(([k,v])=>r.setProperty(k,v));
+  /* 头部背景与封面共用同一张图，保证长图和封面的配色完全一致。
+     封面用过自定义 bgimg 时，在数据文件里写同样的 bgimg，两边保持同步；
+     否则按色号取背景库里的现成图。都取不到时退回原来的纯色渐变。 */
+  const bgFile=D.bgimg||window.COVER_BACKGROUNDS?.files[D.c];
+  if(bgFile){
+    const hd=document.getElementById('hd');
+    hd.style.background=`linear-gradient(180deg,rgba(255,255,255,0) 52%,#fff 100%),url(${bgFile}) center top/375px auto no-repeat`;
+  }
+  const h=t=>`<div class="h"><span class="ic"><i></i><i></i></span><b>${t}</b></div>`;
+  let html=''
+  if(Array.isArray(D.detail?.sourceBlocks)){
+    if(!D.detail.sourceBlocks.length){document.title='error 原稿为空';return}
+    html=D.detail.sourceBlocks.map(({type,text,img})=>{
+      const t=esc(text)
+      if(type==='image')return '<img style="display:block;max-width:100%;margin:15px auto" src="'+esc(img).replaceAll('"','&quot;')+'">'
+      if(type==='title')return '<div class="title"><span class="gt">'+t+'</span></div>'
+      if(type==='brand'||type==='subtitle')return '<div class="sub">'+t+'</div>'
+      if(type==='heading')return h(t)
+      if(type==='intro')return '<div class="stack"><div class="b1"></div><div class="b2"></div><div class="f"><p>'+t+'</p></div><div class="corner"></div></div>'
+      if(type==='subheading')return '<h3 style="margin:16px 0 6px;color:var(--x)">'+t+'</h3>'
+      return '<p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;font:400 14px/2.1 SHS;letter-spacing:1.5px">'+t+'</p>'
+    }).join('')
+  }else{
+  html=`<div class="sub">${esc(D.sub)}</div><div class="title">${D.title.split("|").map(t=>`<span class="gt">${esc(t)}</span>`).join("<br>")}</div>`;
+  if(D.lead)html+=h('导语')+`<div class="stack"><div class="b1"></div><div class="b2"></div><div class="f"><p>${esc(D.lead)}</p></div><div class="corner"></div></div>`;
+  if(D.intro?.length)html+=`<div class="box"><span class="tab">课程介绍</span>${D.intro.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
+  if(D.showStates && D.states)html+=h('三种状态')+`<div class="st3">${D.states.map(s=>`<div><em></em><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></div>`).join('')}</div>`;
+  if(D.toc?.length)html+=h('目录')+`<div class="toc">${D.toc.map((t,i)=>`<div><em>${String(i+1).padStart(2,'0')}</em><div><h5>${esc(t[0])}</h5><span>${esc(t[1])}</span></div></div>`).join('')}</div>`;
+  if(D.gains?.length)html+=h('你将获得')+`<div class="gain">${D.gains.map((g,i)=>`<div><em>${String.fromCodePoint(0x2460+i)}</em><div><h5>${esc(g[0])}</h5><span>${esc(g[1])}</span></div></div>`).join('')}</div>`;
+  if(D.showAudience && D.aud)html+=h('适合人群')+`<div class="aud">${D.aud.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`;
+  const pic=T=>T.img
+    ? `<div class="pic"><div class="cir"><img src="${T.img}" style="left:${T.x??-14}px;top:${T.y??-22}px;width:${T.w??156}px"></div><div class="hw" style="height:86px"><img src="${T.img}" style="left:${(T.x??-14)+14}px;top:${(T.y??-22)+22}px;width:${T.w??156}px"></div></div>`
+    : `<div class="pic"><div class="cir ini">${esc(T.ini||T.cn)}</div></div>`;
+  const one=T=>`<div class="mt"><div><span class="nm">${esc(T.cn)}</span><div class="en">${esc(T.en)}</div>${T.title?`<div class="tt">${esc(T.title)}</div>`:''}</div>
+    ${pic(T)}</div>
+    <ul class="bul">${(T.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;
+  /* 单导师用 teacher，对谈类课程用 teachers 数组，导师块按同一骨架上下排列 */
+  const TL=D.teachers&&D.teachers.length?D.teachers:[D.teacher];
+  if(TL.some(Boolean))html+=h('授课导师')+TL.map((T,i)=>`<div class="mt-wrap"${i?` data-sep="1"`:''}>${one(T)}</div>`).join('');
+  /* 免责声明不再放入长图：由 APP 详情页统一承载，避免同一段话出现两遍。
+     需要时传 disc:1 可单独开启。 */
+  if(D.disclaimer&&D.disc)html+=`<div class="disc">${esc(D.disclaimer)}</div>`;
+  }
+  document.getElementById('app').innerHTML=html;
+  Promise.all([document.fonts.load('21px DY'),document.fonts.load('900 14px SHS'),...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.fonts.ready)
+    .then(()=>{document.title='H='+Math.ceil(document.getElementById('app').getBoundingClientRect().bottom)});
+}
+render(window.DATA);
+</script>
+</body></html>
+
+
